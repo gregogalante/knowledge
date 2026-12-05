@@ -5,6 +5,7 @@ codex/agents/*.toml
 claude/CLAUDE.md
 codex/AGENTS.md
 opencode/AGENTS.md
+antigravity/AGENTS.md
 
 # Local Claude Code settings (per machine)
 .claude/settings.local.json

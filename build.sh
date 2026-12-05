@@ -18,6 +18,7 @@ GLOBAL_RULE_FILES=(
   "$CLAUDE_OUT_DIR/CLAUDE.md"
   "$REPO_ROOT/codex/AGENTS.md"
   "$REPO_ROOT/opencode/AGENTS.md"
+  "$REPO_ROOT/antigravity/AGENTS.md"
 )
 
 if [[ ! -d "$SRC_AGENTS_DIR" ]]; then
@@ -159,7 +160,7 @@ for rule_file in "${GLOBAL_RULE_FILES[@]}"; do
   echo "  → ${rule_file#"$REPO_ROOT/"}"
 done
 
-# Rules relying on Claude-only tools stay out of Codex/OpenCode output.
+# Rules relying on Claude-only tools stay out of Codex/OpenCode/Antigravity output.
 if [[ -f "$CLAUDE_RULES_SRC" ]]; then
   cat "$CLAUDE_RULES_SRC" >> "$CLAUDE_OUT_DIR/CLAUDE.md"
   echo "  → claude/CLAUDE.md (+ ${CLAUDE_RULES_SRC#"$REPO_ROOT/"})"

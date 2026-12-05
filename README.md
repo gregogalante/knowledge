@@ -1,6 +1,6 @@
 # Knowledge
 
-Compiles shared agent rules into per-tool configs for Claude Code, Codex and OpenCode. Layout and conventions: [AGENTS.md](AGENTS.md).
+Compiles shared agent rules into per-tool configs for Claude Code, Codex, OpenCode and Antigravity. Layout and conventions: [AGENTS.md](AGENTS.md).
 
 ## Build
 
@@ -14,6 +14,7 @@ Compiles shared agent rules into per-tool configs for Claude Code, Codex and Ope
 ./install-claude.sh
 ./install-codex.sh
 ./install-opencode.sh
+./install-antigravity.sh
 ```
 
 Note: Claude Cowork sessions ignore a symlinked `~/.claude/CLAUDE.md`.
@@ -33,4 +34,4 @@ Exit code 1 + `FAIL` lines when a build is outdated or an install is missing, wr
 ./clean-sessions.sh --yes  # delete
 ```
 
-Removes local session history of Claude Code, Codex and OpenCode; keeps auth, config and rules. Quit the apps first. Cloud sessions (claude.ai, Codex cloud, OpenCode `/share`) need deleting from their web UI.
+Removes local session history of Claude Code, Codex, OpenCode and Antigravity; keeps auth, config and rules. Quit the apps first. Cloud sessions (claude.ai, Codex cloud, OpenCode `/share`) need deleting from their web UI.

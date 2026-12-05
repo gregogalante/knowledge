@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deletes local session history of Claude Code, Codex and OpenCode.
+# Deletes local session history of Claude Code, Codex, OpenCode and Antigravity.
 # Dry-run by default; pass --yes to delete. Keeps auth, config and rules.
 # Cloud sessions (claude.ai, Codex cloud, OpenCode /share) are not touched.
 set -euo pipefail
@@ -8,6 +8,7 @@ CLAUDE_DIR="$HOME/.claude"
 CLAUDE_APP_DIR="$HOME/Library/Application Support/Claude"
 CODEX_DIR="$HOME/.codex"
 OPENCODE_DIR="$HOME/.local/share/opencode"
+ANTIGRAVITY_DIR="$HOME/.gemini/antigravity"
 
 CLAUDE_TARGETS=(
   "$CLAUDE_DIR/projects"
@@ -36,6 +37,12 @@ OPENCODE_TARGETS=(
   "$OPENCODE_DIR/snapshot"
   "$OPENCODE_DIR/tool-output"
 )
+# brain/ holds per-conversation artifacts (plans, walkthroughs).
+ANTIGRAVITY_TARGETS=(
+  "$ANTIGRAVITY_DIR/conversations"
+  "$ANTIGRAVITY_DIR/brain"
+  "$ANTIGRAVITY_DIR/conversation_summaries.db"
+)
 
 confirmed=false
 case "${1:-}" in
@@ -48,7 +55,7 @@ esac
 warn_running () {
   local name
   # Prefix match: covers app helpers and CLI variants (e.g. "Claude Helper", "opencode-cli").
-  for name in claude codex opencode; do
+  for name in claude codex opencode antigravity; do
     if pgrep -i "^$name" > /dev/null; then
       echo "WARN: $name is running. Quit it first, or files may be rewritten/corrupted."
     fi
@@ -74,6 +81,7 @@ warn_running
 clean "Claude Code" "${CLAUDE_TARGETS[@]}"
 clean "Codex" "${CODEX_TARGETS[@]}"
 clean "OpenCode" "${OPENCODE_TARGETS[@]}"
+clean "Antigravity" "${ANTIGRAVITY_TARGETS[@]}"
 
 echo ""
 if $confirmed; then

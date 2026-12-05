@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks that latest repo version is installed for Claude Code, Codex and OpenCode.
+# Checks that latest repo version is installed for Claude Code, Codex, OpenCode and Antigravity.
 # Installs are symlinks into this repo, so "up to date" = build output matches
 # src/ and every symlink points at the expected built file.
 set -euo pipefail
@@ -12,6 +12,7 @@ BUILT_PATHS=(
   opencode/AGENTS.md
   opencode/agents
   opencode/opencode.json
+  antigravity/AGENTS.md
 )
 failures=0
 
@@ -95,6 +96,9 @@ check_link "$HOME/.config/opencode/agents" opencode/agents
 check_link "$HOME/.config/opencode/opencode.json" opencode/opencode.json
 check_stale "$HOME/.config/opencode"
 check_stale "$HOME/.opencode"
+
+echo "Antigravity"
+check_link "$HOME/.gemini/config/AGENTS.md" antigravity/AGENTS.md
 
 echo ""
 if [[ $failures -gt 0 ]]; then
